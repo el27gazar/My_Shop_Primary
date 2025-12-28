@@ -1,0 +1,59 @@
+﻿@model My_Shop.Entities.Models.Product
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h1>Delete</h1>
+<div>
+    <h4>Product</h4>
+</div>
+
+<form asp-controller="Product" asp-action="Delete" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input asp-for="Id" hidden />
+    <input asp-for="imgUrl" hidden />
+
+    <div class="mb-3">
+        <label asp-for="Name">Name</label>
+        <input disabled asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description">Description</label>
+        <input disabled asp-for="Description" class="form-control" />
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Price" class="control-label"></label>
+        <input disabled asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="imgUrl" class="control-label"></label>
+        <div>
+            <img src="@Model.imgUrl" alt="Current Image" style="max-width: 200px; max-height: 200px;" />
+        </div>
+
+    </div>
+    <div class="mb-3">
+        <label asp-for="CategoryId" class="control-label"></label>
+        <select disabled asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryList">
+        
+        </select>
+    </div>
+    <div class="mb-3">
+        <input type="submit" value="Delete" class="btn btn-primary" />
+    </div>
+</form>
+<div>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
